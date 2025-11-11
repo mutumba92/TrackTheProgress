@@ -1,0 +1,38 @@
+# FedMaC Experiment Configuration
+experiment:
+  name: "fedmac_heterogeneous_malware"
+  num_rounds: 50
+  participation_rate: 1.0
+  seed: 42
+
+data:
+  clients: 6
+  modalities: ["malimg", "ember", "microsoftbig"]
+  partition:
+    label_skew: "dirichlet"
+    dirichlet_alpha: 0.3
+    quantity_skew: "lognormal"
+    lognormal_sigma: 1.0
+
+client_training:
+  epochs_per_round: 1
+  batch_size: 32
+  optimizer: "sgd"
+  learning_rate: 0.01
+  momentum: 0.9
+
+models:
+  malimg: "resnet18"
+  ember: "custom_cnn_2d"
+  microsoftbig: "lstm_classifier"
+
+fedmac:
+  use_kl_weighting: true
+  use_gan_augmentation: true
+  embedding_dim: 256
+
+differential_privacy:
+  use_dp: true
+  clipping_norm: 1.0
+  delta: 1.0e-5
+  epsilon_values: [0.5, 1.0, 2.0, 4.0, 8.0]
